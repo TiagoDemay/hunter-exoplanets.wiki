@@ -13,13 +13,13 @@
 
 [](https://releases.ubuntu.com/20.04/ubuntu-20.04.5-live-server-amd64.iso)
 
-1. Burn the downloaded image on a USB stick. We suggest using etcher or rufus for doing that. You can download the suggested software from:
+2. Burn the downloaded image on a USB stick. We suggest using etcher or rufus for doing that. You can download the suggested software from:
 
 [https://etcher.io](https://etcher.io/)
 
 [https://rufus.ie](https://rufus.ie/)
 
-1.  Insert the USB installer disk in an empty USB port and proceed with a normal Ubuntu installation.
+3.  Insert the USB installer disk in an empty USB port and proceed with a normal Ubuntu installation.
 
 ## Setup UpBoard kernel
 
@@ -31,38 +31,38 @@ To access the upboard gpios, we need to change the default kernel to UpBoard ker
 sudo add-apt-repository ppa:up-division/5.4-upboard
 ```
 
-1. Update the repository list
+2. Update the repository list
 
 ```bash
 sudo apt update
 ```
 
-1. Remove all the generic installed kernel
+3. Remove all the generic installed kernel
 
 ```bash
 sudo apt autoremove --purge 'linux-.*generic'
 ```
 
-1. Install the tested kernel:
+4. Install the tested kernel:
 
 ```bash
 sudo apt-get install linux-generic-hwe-18.04-5.4-upboard
 ```
 
-1. Install the updates:
+5. Install the updates:
 
 ```bash
 sudo apt dist-upgrade -y
 sudo update-grub
 ```
 
-1. Reboot the system
+6. Reboot the system
 
 ```bash
 sudo reboot
 ```
 
-1. Test if all is done right:
+7. Test if all is done right:
 
 ```bash
 uname -a
@@ -80,7 +80,7 @@ To be able to use the GPIO, PWM, SPI, I2C and UART functionality with a normal u
 sudo apt install upboard-extras
 ```
 
-1. Add the user that needs to access the HAT funcionality
+2. Add the user that needs to access the HAT funcionality
     
     GPIO
     
@@ -113,7 +113,7 @@ sudo apt install upboard-extras
     ```
     
 
-1. Reboot the system to apply the permission changes
+3. Reboot the system to apply the permission changes
 
 ```bash
 sudo reboot
@@ -123,32 +123,32 @@ sudo reboot
 
 To have access to GPIO with python, install the RPi.GPIO lib for upboard
 
-1. This package provides a class to control the GPIO on a Raspberry Pi, ported
+4. This package provides a class to control the GPIO on a Raspberry Pi, ported
 to work on the UP board hardware, Download the GitHub
 
 ```bash
 git clone https://github.com/emutex/RPi.GPIO.git
 ```
 
-1. Install the package 
+5. Install the package 
 
 ```bash
 sudo python3 RPi.GPIO/setup.py install
 ```
 
-1. Clone Blinkt repository
+6. Clone Blinkt repository
 
 ```bash
 git clone https://github.com/pimoroni/blinkt.git
 ```
 
-1. Install the blinkt package 
+7. Install the blinkt package 
 
 ```bash
 pip install blinkt
 ```
 
-1. Run one example
+8. Run one example
 
 ```bash
 python3 blinkt/examples/rainbow.py

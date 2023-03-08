@@ -3,7 +3,7 @@
 **PASSWORD:turin**
 
 <aside>
-⚠️ **NOTE:** This instruction was tested on Upboard with Ubuntu 20.04
+⚠️ This instruction was tested on Upboard with Ubuntu 20.04
 
 </aside>
 

@@ -9,6 +9,8 @@
 
 # Sistem Operational Installation
 
+
+
 1. Download Ubuntu 20.04.4 ISO from the Ubuntu download page, we used server edition
 
 [](https://releases.ubuntu.com/20.04/ubuntu-20.04.5-live-server-amd64.iso)
@@ -28,6 +30,10 @@ To access the upboard gpios, we need to change the default kernel to UpBoard ker
 1. Add the upboard repository:
 
 ```bash
+sudo apt update && sudo apt upgrade
+```
+
+```bash
 sudo add-apt-repository ppa:up-division/5.4-upboard
 ```
 
@@ -40,7 +46,7 @@ sudo apt update
 3. Remove all the generic installed kernel
 
 ```bash
-sudo apt autoremove --purge 'linux-.*generic'
+sudo apt autoremove --purge linux-*generic
 ```
 
 4. Install the tested kernel:
@@ -127,25 +133,32 @@ To have access to GPIO with python, install the RPi.GPIO lib for upboard
 to work on the UP board hardware, Download the GitHub
 
 ```bash
+sudo apt install python3-pip
+```
+
+```bash
 git clone https://github.com/emutex/RPi.GPIO.git
 ```
 
 5. Install the package 
 
 ```bash
-sudo python3 RPi.GPIO/setup.py install
+cd RPi.GPIO 
+sudo setup.py install
+
 ```
 
 6. Clone Blinkt repository
 
 ```bash
+cd $HOME
 git clone https://github.com/pimoroni/blinkt.git
 ```
 
 7. Install the blinkt package 
 
 ```bash
-pip install blinkt
+sudo pip install blinkt
 ```
 
 8. Run one example
@@ -154,6 +167,59 @@ pip install blinkt
 python3 blinkt/examples/rainbow.py
 ```
 
+
+9. Create a file to run like the example below:
+
+```bash
+> blink.sh
+
+```
+
+10. Open the file and paste the code:
+
+```bash
+nano blink.sh
+
+```
+
+```bash
+#! /bin/bash
+
+python3 blinkt/examples/rainbow.py &
+```
+
+
+```bash
+chmod a+x blink.sh
+```
+
+11. Create the file with this path:
+
+
+```bash
+sudo nano /lib/systemd/system/rainbow-blink.service
+```
+
+```bash
+#systemctl enable rainbow-blink.service
+
+[Unit]
+Description=enableHotSpot
+After=network.target
+
+[Service]
+User=root
+Type=forking
+ExecStart=/home/ubuntu/blink.sh
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+systemctl enable rainbow-blink.service
+```
 ### References:
 
 [Ubuntu_20.04](https://github.com/up-board/up-community/wiki/Ubuntu_20.04)

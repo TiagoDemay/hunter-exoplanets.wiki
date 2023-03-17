@@ -164,7 +164,7 @@ sudo pip install blinkt
 8. Run one example
 
 ```bash
-python3 blinkt/examples/rainbow.py
+python3 /home/ubuntu/blinkt/examples/rainbow.py
 ```
 
 

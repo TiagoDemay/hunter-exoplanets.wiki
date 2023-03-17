@@ -144,14 +144,14 @@ git clone https://github.com/emutex/RPi.GPIO.git
 
 ```bash
 cd RPi.GPIO 
-sudo setup.py install
+sudo python3 setup.py install
 
 ```
 
 6. Clone Blinkt repository
 
 ```bash
-cd $HOME
+cd 
 git clone https://github.com/pimoroni/blinkt.git
 ```
 
@@ -185,7 +185,8 @@ nano blink.sh
 ```bash
 #! /bin/bash
 
-python3 blinkt/examples/rainbow.py &
+python3 /home/ubuntu/blinkt/examples/rainbow.py &
+
 ```
 
 
@@ -197,11 +198,11 @@ chmod a+x blink.sh
 
 
 ```bash
-sudo nano /lib/systemd/system/rainbow-blink.service
+sudo nano /lib/systemd/system/rainbow-leds.service
 ```
 
 ```bash
-#systemctl enable rainbow-blink.service
+#systemctl enable rainbow-leds.service
 
 [Unit]
 Description=enableHotSpot
@@ -218,7 +219,7 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-systemctl enable rainbow-blink.service
+systemctl enable rainbow-leds.service
 ```
 ### References:
 
